@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para Ávila 💖</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      height: 100vh;
+      overflow: hidden;
+      background: url('7b8060fb4925ebd9463804abc8c4e906.jpg') no-repeat center center fixed;
+      background-size: cover;
+      font-family: Arial, sans-serif;
+      position: relative;
+      color: white;
+    }
+    .main-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 3rem;
+      color: red;
+      text-align: center;
+      z-index: 2;
+    }
+    .audio-player {
+      position: absolute;
+      top: 65%;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      text-align: center;
+    }
+    .audio-player img {
+      width: 100px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+    .bouncing-img {
+      position: absolute;
+      width: 100px;
+      height: 100px;
+      z-index: 1;
+    }
+    .right-panel {
+      position: absolute;
+      right: 0;
+      top: 0;
+      width: 300px;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.6);
+      padding: 10px;
+      overflow-y: auto;
+      z-index: 2;
+    }
+    .left-images {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      align-items: center;
+      z-index: 2;
+    }
+    .left-images img {
+      width: 100px;
+      border-radius: 50%;
+    }
+    .center-photo {
+      position: absolute;
+      top: 100px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 300px;
+      height: 250px;
+      border-radius: 50%;
+      object-fit: cover;
+      z-index: 2;
+    }
+  </style>
+</head>
+<body>
+  <!-- Foto de Ávila -->
+  <img src="mi maii.jpg" class="center-photo" alt="Avila">
+
+  <!-- Texto principal -->
+  <div class="main-text">Ávila te amo</div>
+
+  <!-- Reproductor de música -->
+  <div class="audio-player">
+    <img src="e2b79ecd8071a5b38a71dd5eba8ac8bb.jpg" alt="Portada canción">
+    <div style="color:white">Emtobed Deftones</div>
+    <audio controls>
+      <source src="Deftones  ENTOMBED (Sub Español  Lyrics).mp3" type="audio/mpeg">
+      Tu navegador no soporta audio HTML5.
+    </audio>
+  </div>
+
+  <!-- Panel derecho para escribir mensaje -->
+  <div class="right-panel">
+    <p>
+        Hola maia linda 
+            quiero decrite que te Amo un monton
+            y que me traes muy loco, significas mucho para mi
+            eres la chica de mis sueños un poco loca pero asi te quiero
+            Niña quiero que sepas que siempre voy a estar a tu lado pase lo que pase
+            no importa si no me quieres, estoy dipuesto a sangrar por ti 
+            estoy dipuesto a correr cualquier riesgo
+            Eres lo mejor que me ha pasado en esta vida y quizas en otra 
+            quiero que sepas que este idiota te anhela y quiere ser algo para ti 
+            Disculpame por mi forma de ser si en algun momento eh sido mas idiota 
+            de lo que soy,pero me esfuerzo cada dia para ser un mejor chico 
+            espero que te guste esto lo hice con mucho cariño 
+            Sonara esto muy ilusionado pero espero casarme con usted algun dia 
+            espero formar una familia, espero hacerte la mujer mas feliz del mundo
+            Aunque ahora estas luchando contra ti misma.No me dejes de lado quiero llevar tu carga
+            quiero que te apoyes en mi en mis brazos,que todo lo que te duele todo lo que te deje triste me dejes saberlo
+            Nos conocemos hace rato ya y yo no esperaba estar enamorado de vos
+            pero paso y creeme que ah sido lo mejor porque fuiste la primera que se quedo conmigo
+            Aunque me vistes y me ves como un amigo,pero supiste entenderme y yo a ti 
+            gracias por todo en este tiempo que ah pasado 
+            gracias por la risas,gracuas por la felicidad que brindas a mi corazon 
+            Feliz 1 de agosto esto es para ti mi maia Hermosa preciosa 
+                         
+                                         TE AMO 
+    </p>
+        <!-- Puedes seguir escribiendo más texto aquí -->
+  </div>
+
+  <!-- Imágenes fijas a la izquierda -->
+  <div class="left-images">
+    <img src="8d0dc0b74842552dd451dc05b303a167.jpg">
+    <img src="92967fe6db9b5187858d7709ee79d9c4.jpg">
+    <img src="bfb15ccd070421ef8c77d3f7232578e4.jpg">
+    <img src="cbb9ec04c7f90857d2ffda62b89fbede.jpg">
+    <img src="dcaf8d2af5c1b2f1f4b47327a67539e9.jpg">
+    <img src="1.jpg">
+    <img src="2.jpg">
+    <img src="3.jpg">
+  </div>
+
+  <!-- Imágenes que rebotan -->
+  <script>
+    const bouncingCount = 8;
+    const bouncingSources = ["zora-removebg-preview.png", "hello.png", "flor_2-removebg-preview.png", "12.jpg", "13.jpg", "14.jpg"];
+
+    bouncingSources.forEach(src => {
+      for (let i = 0; i < bouncingCount; i++) {
+        const img = document.createElement('img');
+        img.src = src;
+        img.classList.add('bouncing-img');
+        document.body.appendChild(img);
+
+        let x = Math.random() * window.innerWidth;
+        let y = Math.random() * window.innerHeight;
+        let dx = (Math.random() * 2 + 1) * (Math.random() < 0.5 ? 1 : -1);
+        let dy = (Math.random() * 2 + 1) * (Math.random() < 0.5 ? 1 : -1);
+
+        function animate() {
+          if (x + img.width >= window.innerWidth || x <= 0) dx *= -1;
+          if (y + img.height >= window.innerHeight || y <= 0) dy *= -1;
+          x += dx;
+          y += dy;
+          img.style.left = x + 'px';
+          img.style.top = y + 'px';
+          requestAnimationFrame(animate);
+        }
+        animate();
+      }
+       });
+
+    // Intentar reproducir automáticamente en algunos navegadores
+    window.addEventListener('load', () => {
+      const audio = document.getElementById('audio');
+      const playPromise = audio.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(error => {
+          console.log('El navegador bloqueó la reproducción automática.');
+        });
+      }
+    });
+  </script>
+</body>
+</html>
